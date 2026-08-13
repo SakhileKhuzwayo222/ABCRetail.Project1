@@ -1,0 +1,77 @@
+    private static async Task SeedOrdersAsync(
+        ApplicationDbContext db,
+        List<Customer> customers,
+        List<Product> products,
+        CancellationToken cancellationToken)
+    {
+        var random = new Random(42);
+
+        for (var i = 1; i <= 30; i++)
+        {
+            var customer =
+                customers[random.Next(customers.Count)];
+
+            var order = new OrderEntity
+            {
+                CustomerId = customer.RowKey,
+                OrderDate = DateTime.UtcNow.AddDays(-random.Next(0, 45)),
+                Status = i % 7 == 0
+                    ? "Cancelled"
+                    : i % 4 == 0
+                        ? "Completed"
+                        : "Pending"
+            };
+
+            var itemCount = random.Next(1, 4);
+
+            for (var j = 0; j < itemCount; j++)
+            {
+                var product =
+                    products[random.Next(products.Count)];
+
+                var quantity = random.Next(1, 4);
+
+                order.Items.Add(new OrderItemEntity
+                {
+                    ProductId = product.RowKey,
+                    Quantity = quantity,
+                    UnitPrice = product.Price,
+                    LineTotal = product.Price * quantity
+                });
+            }
+
+            order.TotalAmount =
+                order.Items.Sum(i => i.LineTotal);
+
+            db.Orders.Add(order);
+        }
+
+        await db.SaveChangesAsync(cancellationToken);
+    }
+
+    private static async Task SeedInventoryTransactionsAsync(
+        ApplicationDbContext db,
+        List<Product> products,
+        CancellationToken cancellationToken)
+    {
+        var random = new Random(99);
+
+        foreach (var product in products)
+        {
+            db.InventoryTransactions.Add(
+                new InventoryTransactionEntity
+                {
+                    ProductId = product.RowKey,
+                    QuantityChange = random.Next(5, 31),
+                    TransactionType = "Stock Received",
+                    ReferenceNumber =
+                        $"GRN-{random.Next(10000, 99999)}",
+                    TransactionDate =
+                        DateTime.UtcNow.AddDays(-random.Next(1, 30)),
+                    Status = "Completed"
+                });
+        }
+
+        await db.SaveChangesAsync(cancellationToken);
+    }
+}

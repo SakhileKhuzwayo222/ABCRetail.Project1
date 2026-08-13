@@ -1,0 +1,176 @@
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="page-header">
+    <div>
+        <h1>Dashboard</h1>
+        <p class="text-muted">
+            Overview of your ABC Retail operation.
+        </p>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <div class="text-muted small fw-semibold">
+                    CUSTOMERS
+                </div>
+
+                <div class="display-6 fw-bold mt-2">
+                    @ViewBag.CustomerCount
+                </div>
+
+                <a asp-controller="Customers"
+                   asp-action="Index"
+                   class="small text-decoration-none">
+                    View customers →
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <div class="text-muted small fw-semibold">
+                    PRODUCTS
+                </div>
+
+                <div class="display-6 fw-bold mt-2">
+                    @ViewBag.ProductCount
+                </div>
+
+                <a asp-controller="Products"
+                   asp-action="Index"
+                   class="small text-decoration-none">
+                    View products →
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <div class="text-muted small fw-semibold">
+                    ORDERS
+                </div>
+
+                <div class="display-6 fw-bold mt-2">
+                    @ViewBag.OrderCount
+                </div>
+
+                <a asp-controller="Orders"
+                   asp-action="Index"
+                   class="small text-decoration-none">
+                    View orders →
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <div class="text-muted small fw-semibold">
+                    INVENTORY EVENTS
+                </div>
+
+                <div class="display-6 fw-bold mt-2">
+                    @ViewBag.InventoryTransactions
+                </div>
+
+                <a asp-controller="Inventory"
+                   asp-action="Index"
+                   class="small text-decoration-none">
+                    View inventory →
+                </a>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="card shadow-sm">
+
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <strong>Recent Orders</strong>
+
+        <a asp-controller="Orders"
+           asp-action="Index"
+           class="btn btn-sm btn-outline-primary">
+            View All
+        </a>
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table table-hover align-middle mb-0">
+
+            <thead>
+                <tr>
+                    <th>Order</th>
+                    <th>Customer</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+            @foreach (var order in ViewBag.RecentOrders)
+            {
+                <tr>
+                    <td>
+                        <strong>#@order.OrderNumber</strong>
+                    </td>
+
+                    <td>
+                        <code>@order.CustomerId</code>
+                    </td>
+
+                    <td>
+                        @order.OrderDate.ToLocalTime()
+                            .ToString("dd MMM yyyy")
+                    </td>
+
+                    <td>
+                        @if (order.Status == "Completed")
+                        {
+                            <span class="badge bg-success">
+                                Completed
+                            </span>
+                        }
+                        else if (order.Status == "Cancelled")
+                        {
+                            <span class="badge bg-danger">
+                                Cancelled
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning text-dark">
+                                @order.Status
+                            </span>
+                        }
+                    </td>
+
+                    <td>
+                        <strong>
+                            @order.TotalAmount.ToString("C")
+                        </strong>
+                    </td>
+                </tr>
+            }
+
+            </tbody>
+
+        </table>
+
+    </div>
+</div>

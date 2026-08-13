@@ -1,0 +1,165 @@
+@model ABCRetail.Project1.Models.Product
+
+@{
+    ViewData["Title"] = "Add Product";
+}
+
+<div class="container-fluid py-4">
+
+    <div class="mb-4">
+        <a asp-action="Index"
+           class="text-decoration-none">
+            <i class="bi bi-arrow-left me-2"></i>
+            Back to Products
+        </a>
+
+        <h1 class="h3 fw-bold mt-3 mb-1">
+            Add Product
+        </h1>
+
+        <p class="text-muted">
+            Add a new product to the ABC Retail catalogue.
+        </p>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+
+        <div class="card-body p-4">
+
+            <form asp-action="Create" method="post">
+
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="ModelOnly"
+                     class="alert alert-danger">
+                </div>
+
+                <div class="row g-4">
+
+                    <div class="col-md-6">
+
+                        <label asp-for="Name"
+                               class="form-label fw-semibold">
+                            Product Name
+                        </label>
+
+                        <input asp-for="Name"
+                               class="form-control"
+                               placeholder="e.g. Premium T-Shirt" />
+
+                        <span asp-validation-for="Name"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label asp-for="Price"
+                               class="form-label fw-semibold">
+                            Price
+                        </label>
+
+                        <div class="input-group">
+                            <span class="input-group-text">R</span>
+
+                            <input asp-for="Price"
+                                   class="form-control"
+                                   type="number"
+                                   step="0.01"
+                                   min="0" />
+                        </div>
+
+                        <span asp-validation-for="Price"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+                    <div class="col-12">
+
+                        <label asp-for="Description"
+                               class="form-label fw-semibold">
+                            Description
+                        </label>
+
+                        <textarea asp-for="Description"
+                                  class="form-control"
+                                  rows="4"
+                                  placeholder="Describe the product...">
+                        </textarea>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label asp-for="StockQuantity"
+                               class="form-label fw-semibold">
+                            Stock Quantity
+                        </label>
+
+                        <input asp-for="StockQuantity"
+                               class="form-control"
+                               type="number"
+                               min="0" />
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label asp-for="ImageName"
+                               class="form-label fw-semibold">
+                            Image Name
+                        </label>
+
+                        <input asp-for="ImageName"
+                               class="form-control"
+                               placeholder="product.jpg" />
+
+                    </div>
+
+                    <div class="col-12">
+
+                        <label asp-for="ImageUrl"
+                               class="form-label fw-semibold">
+                            Image URL
+                        </label>
+
+                        <input asp-for="ImageUrl"
+                               class="form-control"
+                               placeholder="https://..." />
+
+                    </div>
+
+                </div>
+
+                <hr class="my-4" />
+
+                <div class="d-flex justify-content-end gap-2">
+
+                    <a asp-action="Index"
+                       class="btn btn-outline-secondary">
+                        Cancel
+                    </a>
+
+                    <button type="submit"
+                            class="btn btn-primary">
+                        <i class="bi bi-check-lg me-2"></i>
+                        Save Product
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync(
+            "_ValidationScriptsPartial");
+    }
+}
